@@ -1,0 +1,48 @@
+<?php
+
+require_once "admin/classes/skills.class.php";
+
+$skills = new Skills;
+
+$skillcek = $skills->getAll();
+
+
+?>
+<div class="container-fluid">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-lg-3">
+                <div class="skills-header h-100 bg-dark pt-6 pe-6 pb-6">
+                    <div class="text-start d-flex flex-column justify-content-center wow fadeInUp" data-wow-delay="0.1s">
+                        <p class="text-white sub-title">Skills</p>
+                        <h1 class="display-6 text-white mb-0">My expertise skills</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="skills-content h-100 pt-6 ps-6 pb-6">
+                    <div class="row g-4">
+                        <!-- istersen icon koymak için alttaki kodu çalıştır -->
+                        <!-- <div class="text-primary text-center mb-3"><img cli_set_process_title style="height: 120px; width: 120px;" src="<?php echo $x["skill_logo"] ?>" alt=""></div> -->
+
+                        <?php
+                        foreach ($skillcek as $x) { ?>
+                            <div class="col-6 col-md-4 col-lg-4 col-xl-3">
+                                <div class="skills-item text-center rounded p-4 h-100 wow fadeInUp" data-wow-delay="0.1s">
+                                    <div class="text-primary text-center mb-3"><img class="rounded-circle" style="height: 100px; width: 100px;" src="<?php echo $x["skill_logo"] ?>" alt=""></div>
+                                    <div class="counter-counting d-flex justify-content-center">
+                                        <h4 class="display-6" data-toggle="counter-up"><?php echo $x["skill_percent"] ?></h4>
+                                        <h4 class="display-6">%</h4>
+                                    </div>
+                                    <p class="mb-0"><?php echo $x["skill_name"] ?></p>
+                                </div>
+                            </div>
+                        <?php
+                        }
+                        ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
